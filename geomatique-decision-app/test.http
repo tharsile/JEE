@@ -1,0 +1,119 @@
+<!-- ============================================================ -->
+<!--  FICHIER 18c/18 — test.http                                -->
+<!--  EMPLACEMENT : test.http (racine du projet)                -->
+<!--                                                            -->
+<!--  Fichier de tests pour l'extension REST Client de VS Code. -->
+<!--  Clique sur "Send Request" au-dessus de chaque requête.   -->
+<!-- ============================================================ -->
+
+### 1. Créer une région
+POST http://localhost:8080/geodecision-madagascar/api/regions
+Content-Type: application/json
+
+{
+  "nom": "Analamanga",
+  "capitale": "Antananarivo",
+  "population": 3500000,
+  "superficieKm2": 16911
+}
+
+###
+
+### 2. Lister toutes les régions
+GET http://localhost:8080/geodecision-madagascar/api/regions
+Accept: application/json
+
+###
+
+### 3. Créer une zone critique
+POST http://localhost:8080/geodecision-madagascar/api/zones
+Content-Type: application/json
+
+{
+  "nom": "Centre-ville Antananarivo",
+  "latitude": -18.9101,
+  "longitude": 47.5311,
+  "typeZone": "URBAIN",
+  "niveauRisque": "CRITIQUE",
+  "description": "Zone de forte densité urbaine"
+}
+
+###
+
+### 4. Créer une zone côtière
+POST http://localhost:8080/geodecision-madagascar/api/zones
+Content-Type: application/json
+
+{
+  "nom": "Port de Toamasina",
+  "latitude": -18.1492,
+  "longitude": 49.4022,
+  "typeZone": "COTIER",
+  "niveauRisque": "ELEVE",
+  "description": "Zone côtière exposée aux cyclones"
+}
+
+###
+
+### 5. Créer une zone forestière
+POST http://localhost:8080/geodecision-madagascar/api/zones
+Content-Type: application/json
+
+{
+  "nom": "Forêt de Ranomafana",
+  "latitude": -21.2500,
+  "longitude": 47.4500,
+  "typeZone": "FORET",
+  "niveauRisque": "MOYEN",
+  "description": "Parc national menacé par la déforestation"
+}
+
+###
+
+### 6. Lister toutes les zones
+GET http://localhost:8080/geodecision-madagascar/api/zones
+Accept: application/json
+
+###
+
+### 7. Zones par niveau de risque CRITIQUE
+GET http://localhost:8080/geodecision-madagascar/api/zones/risque/CRITIQUE
+Accept: application/json
+
+###
+
+### 8. Zones par région
+GET http://localhost:8080/geodecision-madagascar/api/zones/region/Analamanga
+Accept: application/json
+
+###
+
+### 9. Analyser une zone (moteur de décision)
+POST http://localhost:8080/geodecision-madagascar/api/decisions/analyser
+Content-Type: application/json
+
+{
+  "nom": "Zone Côtière Mahajanga",
+  "latitude": -15.7167,
+  "longitude": 46.3167,
+  "typeZone": "COTIER",
+  "niveauRisque": "CRITIQUE",
+  "description": "Zone inondable en saison des pluies"
+}
+
+###
+
+### 10. Zones en alerte (CRITIQUE + ELEVE)
+GET http://localhost:8080/geodecision-madagascar/api/decisions/alertes
+Accept: application/json
+
+###
+
+### 11. Rapport global du territoire
+GET http://localhost:8080/geodecision-madagascar/api/decisions/rapport
+Accept: application/json
+
+###
+
+### 12. Supprimer une zone par ID
+DELETE http://localhost:8080/geodecision-madagascar/api/zones/1

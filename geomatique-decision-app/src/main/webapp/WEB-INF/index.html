@@ -1,0 +1,57 @@
+<!-- ============================================================ -->
+<!--  FICHIER 18b/18 — index.html                               -->
+<!--  EMPLACEMENT : src/main/webapp/index.html                  -->
+<!--                                                            -->
+<!--  Page d'accueil affichée sur :                             -->
+<!--  http://localhost:8080/geodecision-madagascar/             -->
+<!-- ============================================================ -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GéoDecision Madagascar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f1a;
+      color: #e0e0e0;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 { color: #7ec8e3; font-size: 2rem; }
+    p  { color: #888; }
+    .liens {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #1a6bbf;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn:hover { background: #2980b9; }
+  </style>
+</head>
+<body>
+  <h1>🌍 GéoDecision Madagascar</h1>
+  <p>Système d'Aide à la Décision Urbaine et Territoriale</p>
+  <p>Jakarta EE 10 + WildFly 27</p>
+  <hr style="border-color:#1e2a3a; margin: 30px 0;">
+  <h3>API REST disponibles :</h3>
+  <div class="liens">
+    <a class="btn" href="api/zones">📍 Zones</a>
+    <a class="btn" href="api/regions">🗺️ Régions</a>
+    <a class="btn" href="api/decisions/alertes">🚨 Alertes</a>
+    <a class="btn" href="api/decisions/rapport">📊 Rapport</a>
+  </div>
+</body>
+</html>

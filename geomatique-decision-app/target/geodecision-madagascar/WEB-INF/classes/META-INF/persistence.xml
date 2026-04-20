@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FICHIER 17/18 — persistence.xml
+  EMPLACEMENT : src/main/resources/META-INF/persistence.xml
+
+  Configuration de JPA (Java Persistence API).
+  Ce fichier indique à Hibernate comment se connecter
+  à la base de données et gérer les entités.
+
+  WildFly fournit une base de données H2 intégrée
+  appelée "ExampleDS". Pas besoin d'installer MySQL ou PostgreSQL
+  pour démarrer le projet !
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.0">
+
+  <persistence-unit name="geomatiquePU"
+                    transaction-type="JTA">
+
+    <!--
+      Datasource H2 intégrée à WildFly.
+      java:/jboss/datasources/ExampleDS est disponible
+      par défaut dans WildFly sans configuration supplémentaire.
+    -->
+    <jta-data-source>java:/jboss/datasources/ExampleDS</jta-data-source>
+
+    <!-- Déclarer toutes les entités JPA du projet -->
+    <class>com.geomatique.decision.model.Region</class>
+    <class>com.geomatique.decision.model.ZoneGeographique</class>
+
+    <properties>
+
+      <!--
+        update → Hibernate crée les tables si elles n'existent pas
+                 et les met à jour si le modèle change.
+        Autres options : create, create-drop, validate, none
+      -->
+      <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+      <!-- Affiche les requêtes SQL dans la console WildFly -->
+      <property name="hibernate.show_sql" value="true"/>
+
+      <!-- Formate les requêtes SQL pour une meilleure lisibilité -->
+      <property name="hibernate.format_sql" value="true"/>
+
+      <!-- Dialecte SQL pour la base H2 -->
+      <property name="hibernate.dialect"
+                value="org.hibernate.dialect.H2Dialect"/>
+
+    </properties>
+
+  </persistence-unit>
+
+</persistence>
